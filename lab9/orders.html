@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Мои заказы</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="lunch.css">
+</head>
+<body>
+
+    <header>
+        <h1>Мои заказы</h1>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="lunch.html">Собрать ланч</a>
+            <a href="order.html">Оформить заказ</a>
+            <!-- [ЛАБА 9] Ссылка на новую страницу -->
+            <a href="orders.html" id="active">Мои заказы</a>
+            <a href="index.html#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="orders-section">
+            <h2>История заказов</h2>
+            <div id="orders-list" class="orders-container">
+                <!-- Сюда скрипт будет вставлять заказы -->
+                <p>Загрузка заказов...</p>
+            </div>
+        </section>
+    </main>
+
+    <div id="modal-details" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-details')">&times;</span>
+            <h3>Детали заказа</h3>
+            <div id="details-content"></div>
+            <div class="modal-actions">
+                <button onclick="closeModal('modal-details')">Ок</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="modal-edit" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-edit')">&times;</span>
+            <h3>Редактировать заказ</h3>
+            <form id="edit-form">
+                <input type="hidden" id="edit-id">
+                <label>Имя</label>
+                <input type="text" id="edit-name" required>
+                <label>Email</label>
+                <input type="email" id="edit-email" required>
+                <label>Телефон</label>
+                <input type="tel" id="edit-phone" required>
+                <label>Адрес</label>
+                <input type="text" id="edit-address" required>
+                
+                <p class="radio-title">Время доставки:</p>
+                <label class="radio-label">
+                    <input type="radio" name="edit-delivery-type" value="now" required>
+                    Как можно скорее
+                </label>
+                <label class="radio-label">
+                    <input type="radio" name="edit-delivery-type" value="by_time">
+                    Ко времени
+                </label>
+                
+                <label>Время</label>
+                <input type="time" id="edit-time" min="07:00" max="23:00">
+                <label>Комментарий</label>
+                <textarea id="edit-comment"></textarea>
+                
+                <div class="modal-actions">
+                    <button type="submit">Сохранить</button>
+                    <button type="button" onclick="closeModal('modal-edit')">Отмена</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <div id="modal-delete" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" onclick="closeModal('modal-delete')">&times;</span>
+            <h3>Удалить заказ?</h3>
+            <p>Вы уверены, что хотите удалить этот заказ? Это действие нельзя отменить.</p>
+            <input type="hidden" id="delete-id">
+            <div class="modal-actions">
+                <button id="confirm-delete-btn" class="danger-btn">Да</button>
+                <button onclick="closeModal('modal-delete')">Отмена</button>
+            </div>
+        </div>
+    </div>
+
+    <footer id="contacts">
+        <p>Телефон: <a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+    </footer>
+
+    <script src="api.js"></script>
+    <script src="orders.js"></script>
+</body>
+</html>
