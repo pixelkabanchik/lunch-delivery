@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Оформить заказ</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="lunch.css">
+</head>
+<body>
+
+    <header>
+        <h1>Оформить заказ</h1>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="lunch.html">Собрать ланч</a>
+            <a href="order.html" id="active">Оформить заказ</a>
+            <!-- [ЛАБА 9] Добавили ссылку на историю заказов -->
+            <a href="orders.html">Мои заказы</a>
+            <a href="index.html#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <main>
+        <!-- [ЛАБА 8] Состав заказа из localStorage -->
+        <section id="order-composition">
+            <h2>Состав заказа</h2>
+            <div class="dishes" id="order-dishes-list"></div>
+        </section>
+
+        <!-- [ЛАБА 8] Форма отправки заказа -->
+        <section class="order">
+            <h2>Оформление заказа</h2>
+
+            <form id="checkout-form">
+                <div class="order-block">
+                    <h3>Ваш заказ</h3>
+                    <div id="order-items"><p>Ничего не выбрано</p></div>
+                    <div id="order-total" style="display: none;"></div>
+                </div>
+
+                <div class="order-block">
+                    <h3>Ваши данные</h3>
+
+                    <label for="name">Имя</label>
+                    <input type="text" id="name" name="full_name" placeholder="Ваше имя" required>
+
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="example@mail.ru" required>
+
+                    <label class="checkbox-label">
+                        <input type="checkbox" name="subscribe" checked>
+                        Получать информацию о скидках и акциях
+                    </label>
+
+                    <label for="phone">Телефон</label>
+                    <input type="tel" id="phone" name="phone" placeholder="+7 (___) ___-__-__" required>
+
+                    <label for="address">Адрес доставки</label>
+                    <input type="text" id="address" name="delivery_address" placeholder="Город, улица, дом, квартира" required>
+
+                    <p class="radio-title">Время доставки:</p>
+                    <label class="radio-label">
+                        <input type="radio" name="delivery_type" value="now" required>
+                        Как можно скорее
+                    </label>
+                    <label class="radio-label">
+                        <input type="radio" name="delivery_type" value="by_time">
+                        Ко времени
+                    </label>
+
+                    <label for="time">Укажите время</label>
+                    <input type="time" id="time" name="delivery_time" min="07:00" max="23:00" step="300">
+
+                    <label for="comment">Комментарий к заказу</label>
+                    <textarea id="comment" name="comment" placeholder="Ваши пожелания"></textarea>
+
+                    <div class="buttons">
+                        <button type="submit">Отправить заказ</button>
+                    </div>
+                </div>
+            </form>
+        </section>
+    </main>
+
+    <footer id="contacts">
+        <p>Телефон: <a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+    </footer>
+
+    <!-- [ЛАБА 8] api.js грузит блюда, order-page.js рисует состав и отправляет форму -->
+    <script src="api.js"></script>
+    <script src="order-page.js"></script>
+</body>
+</html>

@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Собрать ланч</title>
+    <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="styles.css">
+    <link rel="stylesheet" href="lunch.css">
+</head>
+<body>
+
+    <header>
+        <h1>Собрать ланч</h1>
+        <nav>
+            <a href="index.html">Главная</a>
+            <a href="lunch.html" id="active">Собрать ланч</a>
+            <!-- [ЛАБА 8] Ссылка на новую страницу оформления -->
+            <a href="order.html">Оформить заказ</a>
+            <a href="index.html#contacts">Контакты</a>
+        </nav>
+    </header>
+
+    <main>
+        <section id="soup-section">
+            <h2>Выберите суп</h2>
+            <div class="filters"></div>
+            <div class="dishes"></div>
+        </section>
+        <section id="main-section">
+            <h2>Выберите главное блюдо</h2>
+            <div class="filters"></div>
+            <div class="dishes"></div>
+        </section>
+        <section id="salad-section">
+            <h2>Выберите салат или стартер</h2>
+            <div class="filters"></div>
+            <div class="dishes"></div>
+        </section>
+        <section id="drink-section">
+            <h2>Выберите напиток</h2>
+            <div class="filters"></div>
+            <div class="dishes"></div>
+        </section>
+        <section id="dessert-section">
+            <h2>Выберите десерт</h2>
+            <div class="filters"></div>
+            <div class="dishes"></div>
+        </section>
+        <section id="combos">
+            <h2>Варианты ланчей</h2>
+            <div class="combos-list"></div>
+        </section>
+    </main>
+
+    <!-- [ЛАБА 8] Sticky-панель вместо формы -->
+    <div id="sticky-panel" style="display: none;">
+        <span id="sticky-price">Итого: 0 ₽</span>
+        <a href="order.html" id="sticky-link">Перейти к оформлению</a>
+    </div>
+
+    <footer id="contacts">
+        <p>Телефон: <a href="tel:+74951234567">+7 (495) 123-45-67</a></p>
+    </footer>
+
+    <!-- [ЛАБА 7] api.js загружает данные, render.js рисует, filters.js фильтрует, order.js — корзина -->
+    <script src="api.js"></script>
+    <script src="render.js"></script>
+    <script src="filters.js"></script>
+    <script src="order.js"></script>
+    <!-- [ЛАБА 8] check.js больше не подключаем: проверка перенесена на order.html -->
+</body>
+</html>
